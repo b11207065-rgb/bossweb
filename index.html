@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四哥鵝肉專賣店 | Si Ge Goose Meat</title>
+    <style>
+        :root {
+            --primary-color: #b71c1c; /* 喜氣的深紅色，呼應菜單主色 */
+            --secondary-color: #d32f2f;
+            --bg-color: #fdf8f5;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0d6cc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* 頂部導覽與語言切換 */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .lang-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* 主要內容容器 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        /* 店家資訊卡片 */
+        .info-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .info-card {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-details h2 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .info-item strong {
+            min-width: 85px;
+            color: #555;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1.2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-map {
+            background-color: #1a73e8;
+            color: white;
+        }
+
+        .btn-map:hover {
+            background-color: #1557b0;
+        }
+
+        .btn-tel {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .btn-tel:hover {
+            background-color: #1b5e20;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 菜單區塊 */
+        .menu-section-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .menu-category {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .category-title {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 500;
+            padding-right: 10px;
+        }
+
+        .item-badge {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="shop-name">四哥鵝肉專賣店</h1>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLanguage('zh')">繁體中文</button>
+            <button class="lang-btn" onclick="setLanguage('en')">English</button>
+            <button class="lang-btn" onclick="setLanguage('vi')">Tiếng Việt</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 店家資訊與導航 -->
+        <section class="info-card">
+            <div class="info-details">
+                <h2 id="info-title">店家資訊</h2>
+                <div class="info-item">
+                    <strong id="label-address">地址：</strong>
+                    <span id="val-address">330桃園市桃園區新埔六街212號</span>
+                </div>
+                <div class="info-item">
+                    <strong id="label-hours">營業時間：</strong>
+                    <span id="val-hours">每日 10:30 – 凌晨 02:00</span>
+                </div>
+                <div class="info-item">
+                    <strong id="label-phone">訂購專線：</strong>
+                    <span>03-356-8099</span>
+                </div>
+                <div class="nav-buttons">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=330桃園市桃園區新埔六街212號" target="_blank" class="btn btn-map" id="btn-nav">
+                        📍 Google 地圖導航
+                    </a>
+                    <a href="tel:033568099" class="btn btn-tel" id="btn-call">
+                        📞 撥打電話
+                    </a>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=330桃園市桃園區新埔六街212號&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 菜單區 -->
+        <h2 class="menu-section-title" id="menu-heading">精選菜單 / MENU</h2>
+        <div class="menu-grid" id="menu-container">
+            <!-- JavaScript 將在此動態產生菜單 -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 四哥鵝肉專賣店 (Si Ge Goose Meat). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const i18n = {
+            zh: {
+                shopName: "四哥鵝肉專賣店",
+                infoTitle: "店家資訊",
+                labelAddress: "地址：",
+                valAddress: "330桃園市桃園區新埔六街212號",
+                labelHours: "營業時間：",
+                valHours: "每日 10:30 – 凌晨 02:00",
+                labelPhone: "訂購專線：",
+                btnNav: "📍 Google 地圖導航",
+                btnCall: "📞 撥打電話",
+                menuHeading: "精選菜單",
+                badgeRec: "推薦",
+                categories: [
+                    {
+                        title: "招牌現切鵝肉 (Signature Goose)",
+                        items: [
+                            { name: "燻胸 / 燻腿 / 白胸 / 白腿 (300元以下不挑部位)", price: "秤重 / 時價" },
+                            { name: "鵝頭 (燻 / 白)", price: "1隻 80 / 2隻 150" },
+                            { name: "鵝翅 (燻 / 白)", price: "80" },
+                            { name: "鵝腳 (白)", price: "2支 30 / 4支 100" },
+                            { name: "鵝腳 (滷)", price: "1支 35 / 3支 100" },
+                            { name: "鵝屁股", price: "40" },
+                            { name: "鵝舌頭", price: "1支 35 / 3支 100" }
+                        ]
+                    },
+                    {
+                        title: "主食與麵飯類 (Mains, Noodles & Rice)",
+                        items: [
+                            { name: "鵝肉便當", price: "140" },
+                            { name: "鵝肉麵", price: "125" },
+                            { name: "鮮蚵麵", price: "125" },
+                            { name: "海鮮麵", price: "125" },
+                            { name: "餛飩麵", price: "90" },
+                            { name: "豬肝麵", price: "80" },
+                            { name: "紅油炒手", price: "80" },
+                            { name: "川味擔擔麵", price: "75", rec: true },
+                            { name: "紅油燃麵", price: "65", rec: true },
+                            { name: "擔仔麵 / 陽春麵", price: "60" },
+                            { name: "湯米粉 / 湯板條 / 湯冬粉", price: "60" },
+                            { name: "乾意麵", price: "60", rec: true },
+                            { name: "鵝油麵線", price: "60", rec: true },
+                            { name: "魯肉飯", price: "40" },
+                            { name: "鵝油飯", price: "30" },
+                            { name: "白飯", price: "15" }
+                        ]
+                    },
+                    {
+                        title: "湯品類 (Soups)",
+                        items: [
+                            { name: "鵝肉湯", price: "80" },
+                            { name: "鮮蚵湯", price: "80", rec: true },
+                            { name: "豬心湯", price: "80", rec: true },
+                            { name: "蘿蔔貢丸湯", price: "60" },
+                            { name: "豬肝湯 / 鵝腸湯 / 下水湯 / 餛飩湯 / 米血糕湯", price: "50" },
+                            { name: "貢丸湯 / 青菜湯", price: "45" }
+                        ]
+                    },
+                    {
+                        title: "海鮮與特色冷盤 (Seafood & Cold Dishes)",
+                        items: [
+                            { name: "綜合生魚片", price: "240", rec: true },
+                            { name: "軟絲 / 活蝦", price: "200", rec: true },
+                            { name: "季節涼筍", price: "160", rec: true },
+                            { name: "沙拉蘆筍 / 沙拉魚蛋", price: "160" },
+                            { name: "蒜泥鮮蚵", price: "160", rec: true },
+                            { name: "沙拉秋葉蟹", price: "130", rec: true },
+                            { name: "生腸", price: "130" },
+                            { name: "涼拌魚皮 / 鯊魚煙 / 粉肝", price: "小 75 / 大 140" },
+                            { name: "鹹蚋仔", price: "75" },
+                            { name: "香炒小魚干", price: "70", rec: true },
+                            { name: "醬拌茄子 / 招牌冷韭菜 / 三色蛋", price: "60" },
+                            { name: "海帶一份", price: "45" },
+                            { name: "豆干一份 / 涼拌酸菜", price: "40" },
+                            { name: "滷蛋", price: "20" }
+                        ]
+                    },
+                    {
+                        title: "招牌小菜與熱燙類 (Side Dishes & Boiled)",
+                        items: [
+                            { name: "韭芽拌下水 (辣/不辣)", price: "小 150 / 大 200", rec: true },
+                            { name: "韭芽拌鵝腸 (辣/不辣)", price: "小 150 / 大 200", rec: true },
+                            { name: "薑絲酸菜拌鵝腸", price: "150", rec: true },
+                            { name: "醬拌杏鮑菇 / 燙鵝心", price: "90", rec: true },
+                            { name: "黃金桂竹筍 / 麻辣鴨血臭豆腐", price: "小 80 / 大 150", rec: true },
+                            { name: "酸菜鵝肝 / 酸菜鵝胗", price: "80", rec: true },
+                            { name: "燙豬心 / 蒜泥骨仔肉", price: "80" },
+                            { name: "涼拌鵝腸", price: "小 70 / 大 130", rec: true },
+                            { name: "紅燒鵝腸", price: "70", rec: true },
+                            { name: "鵝肥肥肉 / 燙豬肝 / 燙鵝肝", price: "60" },
+                            { name: "醬拌金針菇 / 黑胡椒豆芽", price: "50", rec: true },
+                            { name: "鵝油燙青菜", price: "小 50 / 大 90" },
+                            { name: "米血糕 / 油豆腐 / 燙豬皮 / 滷白蘿蔔", price: "50" }
+                        ]
+                    }
+                ]
+            },
+            en: {
+                shopName: "Si Ge Goose Meat",
+                infoTitle: "Store Information",
+                labelAddress: "Address: ",
+                valAddress: "No. 212, Xinpu 6th St., Taoyuan Dist., Taoyuan City 330",
+                labelHours: "Hours: ",
+                valHours: "Daily 10:30 AM – 02:00 AM",
+                labelPhone: "Phone: ",
+                btnNav: "📍 Google Maps Navigation",
+                btnCall: "📞 Call Us",
+                menuHeading: "MENU",
+                badgeRec: "Popular",
+                categories: [
+                    {
+                        title: "Signature Sliced Goose",
+                        items: [
+                            { name: "Smoked / Boiled Breast & Leg (Random cut under NT$300)", price: "By Weight" },
+                            { name: "Goose Head (Smoked / Boiled)", price: "1pc 80 / 2pcs 150" },
+                            { name: "Goose Wing (Smoked / Boiled)", price: "80" },
+                            { name: "Goose Feet (Boiled)", price: "2pcs 30 / 4pcs 100" },
+                            { name: "Goose Feet (Braised)", price: "1pc 35 / 3pcs 100" },
+                            { name: "Goose Tail", price: "40" },
+                            { name: "Goose Tongue", price: "1pc 35 / 3pcs 100" }
+                        ]
+                    },
+                    {
+                        title: "Mains, Noodles & Rice",
+                        items: [
+                            { name: "Goose Meat Bento Box", price: "140" },
+                            { name: "Goose Meat Noodles", price: "125" },
+                            { name: "Fresh Oyster Noodles", price: "125" },
+                            { name: "Seafood Noodles", price: "125" },
+                            { name: "Wonton Noodles", price: "90" },
+                            { name: "Pork Liver Noodles", price: "80" },
+                            { name: "Spicy Wontons in Chili Oil", price: "80" },
+                            { name: "Sichuan Dandan Noodles", price: "75", rec: true },
+                            { name: "Chili Oil Burning Noodles (Ranmian)", price: "65", rec: true },
+                            { name: "Danzai / Plain Noodles", price: "60" },
+                            { name: "Rice Noodles / Flat Rice Noodles / Glass Noodles Soup", price: "60" },
+                            { name: "Dry Yi Noodles", price: "60", rec: true },
+                            { name: "Goose Oil Vermicelli", price: "60", rec: true },
+                            { name: "Braised Pork Rice", price: "40" },
+                            { name: "Goose Oil Rice", price: "30" },
+                            { name: "Steamed White Rice", price: "15" }
+                        ]
+                    },
+                    {
+                        title: "Soups",
+                        items: [
+                            { name: "Goose Meat Soup", price: "80" },
+                            { name: "Fresh Oyster Soup", price: "80", rec: true },
+                            { name: "Pork Heart Soup", price: "80", rec: true },
+                            { name: "Radish & Meatball Soup", price: "60" },
+                            { name: "Pork Liver / Goose Intestine / Offal / Wonton / Blood Cake Soup", price: "50" },
+                            { name: "Meatball Soup / Vegetable Soup", price: "45" }
+                        ]
+                    },
+                    {
+                        title: "Seafood & Cold Dishes",
+                        items: [
+                            { name: "Assorted Sashimi", price: "240", rec: true },
+                            { name: "Cuttlefish / Boiled Live Shrimp", price: "200", rec: true },
+                            { name: "Seasonal Chilled Bamboo Shoots", price: "160", rec: true },
+                            { name: "Asparagus Salad / Fish Roe Salad", price: "160" },
+                            { name: "Fresh Oysters with Garlic Sauce", price: "160", rec: true },
+                            { name: "Crab Stick Salad", price: "130", rec: true },
+                            { name: "Chilled Pork Fallopian Tube", price: "130" },
+                            { name: "Fish Skin / Smoked Shark / Pork Liver", price: "S 75 / L 140" },
+                            { name: "Marinated Salty Clams", price: "75" },
+                            { name: "Stir-fried Dried Small Fish", price: "70", rec: true },
+                            { name: "Eggplant / Chilled Chives / Tri-color Egg", price: "60" },
+                            { name: "Seaweed", price: "45" },
+                            { name: "Dried Tofu / Pickled Mustard Greens", price: "40" },
+                            { name: "Braised Egg", price: "20" }
+                        ]
+                    },
+                    {
+                        title: "Side Dishes & Boiled Specialties",
+                        items: [
+                            { name: "Offal w/ Chives Sprouts (Spicy/Mild)", price: "S 150 / L 200", rec: true },
+                            { name: "Goose Intestine w/ Chives Sprouts (Spicy/Mild)", price: "S 150 / L 200", rec: true },
+                            { name: "Goose Intestine w/ Ginger & Pickled Veg", price: "150", rec: true },
+                            { name: "King Oyster Mushroom / Boiled Goose Heart", price: "90", rec: true },
+                            { name: "Braised Bamboo / Spicy Duck Blood & Stinky Tofu", price: "S 80 / L 150", rec: true },
+                            { name: "Goose Liver / Gizzard w/ Pickled Veg", price: "80", rec: true },
+                            { name: "Boiled Pork Heart / Garlic Pork Meat", price: "80" },
+                            { name: "Chilled Goose Intestine", price: "S 70 / L 130", rec: true },
+                            { name: "Braised Goose Intestine", price: "70", rec: true },
+                            { name: "Goose Fat Meat / Boiled Pork or Goose Liver", price: "60" },
+                            { name: "Enoki Mushroom / Black Pepper Bean Sprouts", price: "50", rec: true },
+                            { name: "Blanched Greens w/ Goose Oil", price: "S 50 / L 90" },
+                            { name: "Blood Rice Cake / Fried Tofu / Pork Skin / Braised Radish", price: "50" }
+                        ]
+                    }
+                ]
+            },
+            vi: {
+                shopName: "Tiệm Thịt Ngỗng Tứ Ca (四哥鵝肉)",
+                infoTitle: "Thông Tin Quán",
+                labelAddress: "Địa chỉ: ",
+                valAddress: "Số 212, đường Xinpu 6, quận Đào Viên, TP. Đào Viên (330桃園市桃園區新埔六街212號)",
+                labelHours: "Giờ mở cửa: ",
+                valHours: "Hàng ngày 10:30 – 02:00 sáng",
+                labelPhone: "Điện thoại: ",
+                btnNav: "📍 Chỉ đường Google Maps",
+                btnCall: "📞 Gọi điện thoại",
+                menuHeading: "THỰC ĐƠN (MENU)",
+                badgeRec: "Khuyên dùng",
+                categories: [
+                    {
+                        title: "Thịt Ngỗng Đặc Trưng",
+                        items: [
+                            { name: "Ức/Đùi hun khói hoặc luộc (Dưới 300 không chọn phần)", price: "Tính theo cân" },
+                            { name: "Đầu ngỗng (Hun khói / Luộc)", price: "1 cái 80 / 2 cái 150" },
+                            { name: "Cánh ngỗng (Hun khói / Luộc)", price: "80" },
+                            { name: "Chân ngỗng (Luộc)", price: "2 cái 30 / 4 cái 100" },
+                            { name: "Chân ngỗng (Kho)", price: "1 cái 35 / 3 cái 100" },
+                            { name: "Phao câu ngỗng", price: "40" },
+                            { name: "Lưỡi ngỗng", price: "1 cái 35 / 3 cái 100" }
+                        ]
+                    },
+                    {
+                        title: "Món Chính, Mì & Cơm",
+                        items: [
+                            { name: "Cơm hộp thịt ngỗng", price: "140" },
+                            { name: "Mì thịt ngỗng", price: "125" },
+                            { name: "Mì hàu tươi", price: "125" },
+                            { name: "Mì hải sản", price: "125" },
+                            { name: "Mì hoành thánh", price: "90" },
+                            { name: "Mì gan heo", price: "80" },
+                            { name: "Hoành thánh dầu ớt", price: "80" },
+                            { name: "Mì Đan Đan Tứ Xuyên", price: "75", rec: true },
+                            { name: "Mì cay dầu ớt", price: "65", rec: true },
+                            { name: "Mì Danzai / Mì nước thường", price: "60" },
+                            { name: "Bún nước / Phở bản to / Miến nước", price: "60" },
+                            { name: "Mì khô Yi", price: "60", rec: true },
+                            { name: "Mì sợi nhỏ mỡ ngỗng", price: "60", rec: true },
+                            { name: "Cơm thịt kho", price: "40" },
+                            { name: "Cơm mỡ ngỗng", price: "30" },
+                            { name: "Cơm trắng", price: "15" }
+                        ]
+                    },
+                    {
+                        title: "Các Loại Canh (Súp)",
+                        items: [
+                            { name: "Canh thịt ngỗng", price: "80" },
+                            { name: "Canh hàu tươi", price: "80", rec: true },
+                            { name: "Canh tim heo", price: "80", rec: true },
+                            { name: "Canh củ cải thịt viên", price: "60" },
+                            { name: "Canh gan heo / Lòng ngỗng / Phá lấu / Hoành thánh / Huyết nếp", price: "50" },
+                            { name: "Canh thịt viên / Canh rau xanh", price: "45" }
+                        ]
+                    },
+                    {
+                        title: "Hải Sản & Món Nguội",
+                        items: [
+                            { name: "Sashimi tổng hợp", price: "240", rec: true },
+                            { name: "Mực lá / Tôm tươi luộc", price: "200", rec: true },
+                            { name: "Măng lạnh theo mùa", price: "160", rec: true },
+                            { name: "Salad măng tây / Salad trứng cá", price: "160" },
+                            { name: "Hàu tươi sốt tỏi", price: "160", rec: true },
+                            { name: "Salad thanh cua", price: "130", rec: true },
+                            { name: "Lòng non heo", price: "130" },
+                            { name: "Da cá trộn / Cá mập hun khói / Gan heo", price: "Nhỏ 75 / Lớn 140" },
+                            { name: "Nghêu muối mặn", price: "75" },
+                            { name: "Cá khô xào thơm", price: "70", rec: true },
+                            { name: "Cà tím sốt / Hẹ lạnh / Trứng tam sắc", price: "60" },
+                            { name: "Rong biển", price: "45" },
+                            { name: "Đậu hũ khô / Dưa chua trộn", price: "40" },
+                            { name: "Trứng kho", price: "20" }
+                        ]
+                    },
+                    {
+                        title: "Món Phụ & Món Luộc Đặc Sắc",
+                        items: [
+                            { name: "Lòng ngỗng trộn giá hẹ (Cay/Không cay)", price: "Nhỏ 150 / Lớn 200", rec: true },
+                            { name: "Ruột ngỗng trộn giá hẹ (Cay/Không cay)", price: "Nhỏ 150 / Lớn 200", rec: true },
+                            { name: "Ruột ngỗng trộn gừng dưa chua", price: "150", rec: true },
+                            { name: "Nấm đùi gà sốt / Tim ngỗng luộc", price: "90", rec: true },
+                            { name: "Măng trúc vàng / Huyết vịt đậu hũ thối cay", price: "Nhỏ 80 / Lớn 150", rec: true },
+                            { name: "Gan ngỗng / Mề ngỗng dưa chua", price: "80", rec: true },
+                            { name: "Tim heo luộc / Thịt má heo sốt tỏi", price: "80" },
+                            { name: "Ruột ngỗng trộn lạnh", price: "Nhỏ 70 / Lớn 130", rec: true },
+                            { name: "Ruột ngỗng kho", price: "70", rec: true },
+                            { name: "Thịt mỡ ngỗng / Gan heo hoặc gan ngỗng luộc", price: "60" },
+                            { name: "Nấm kim châm sốt / Giá xào tiêu đen", price: "50", rec: true },
+                            { name: "Rau luộc mỡ ngỗng", price: "Nhỏ 50 / Lớn 90" },
+                            { name: "Huyết nếp / Đậu hũ chiên / Da heo luộc / Củ cải kho", price: "50" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function setLanguage(lang) {
+            // 更新按鈕樣式
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            const data = i18n[lang];
+
+            // 更新基本資訊
+            document.getElementById('shop-name').innerText = data.shopName;
+            document.getElementById('info-title').innerText = data.infoTitle;
+            document.getElementById('label-address').innerText = data.labelAddress;
+            document.getElementById('val-address').innerText = data.valAddress;
+            document.getElementById('label-hours').innerText = data.labelHours;
+            document.getElementById('val-hours').innerText = data.valHours;
+            document.getElementById('label-phone').innerText = data.labelPhone;
+            document.getElementById('btn-nav').innerText = data.btnNav;
+            document.getElementById('btn-call').innerText = data.btnCall;
+            document.getElementById('menu-heading').innerText = data.menuHeading;
+
+            // 產生菜單
+            const menuContainer = document.getElementById('menu-container');
+            menuContainer.innerHTML = '';
+
+            data.categories.forEach(cat => {
+                const catDiv = document.createElement('div');
+                catDiv.className = 'menu-category';
+
+                let itemsHtml = '';
+                cat.items.forEach(item => {
+                    const badgeHtml = item.rec ? `<span class="item-badge">${data.badgeRec}</span>` : '';
+                    itemsHtml += `
+                        <div class="menu-item">
+                            <span class="item-name">${item.name}${badgeHtml}</span>
+                            <span class="item-price">${item.price}</span>
+                        </div>
+                    `;
+                });
+
+                catDiv.innerHTML = `
+                    <div class="category-title">${cat.title}</div>
+                    ${itemsHtml}
+                `;
+                menuContainer.appendChild(catDiv);
+            });
+        }
+
+        // 初始化顯示中文
+        document.addEventListener('DOMContentLoaded', () => {
+            const zhBtn = document.querySelector('.lang-btn');
+            // 模擬點擊以初始化
+            const data = i18n['zh'];
+            const menuContainer = document.getElementById('menu-container');
+            data.categories.forEach(cat => {
+                const catDiv = document.createElement('div');
+                catDiv.className = 'menu-category';
+                let itemsHtml = '';
+                cat.items.forEach(item => {
+                    const badgeHtml = item.rec ? `<span class="item-badge">${data.badgeRec}</span>` : '';
+                    itemsHtml += `
+                        <div class="menu-item">
+                            <span class="item-name">${item.name}${badgeHtml}</span>
+                            <span class="item-price">${item.price}</span>
+                        </div>
+                    `;
+                });
+                catDiv.innerHTML = `<div class="category-title">${cat.title}</div>${itemsHtml}`;
+                menuContainer.appendChild(catDiv);
+            });
+        });
+    </script>
+</body>
+</html>
